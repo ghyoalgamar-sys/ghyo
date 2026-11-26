@@ -1,0 +1,131 @@
+/* Pengaturan Dasar Halaman */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+.area-animasi {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.kartu {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 15px;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================
+   1. ANIMASI TEKS BERDENYUT (PULSE)
+   ========================================= */
+.teks-berdenyut {
+    font-size: 2.2rem;
+    color: #00e5ff;
+    animation: denyut 2s infinite ease-in-out;
+}
+
+@keyframes denyut {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* =========================================
+   2. ANIMASI BOLA MEMANTUL (BOUNCE)
+   ========================================= */
+.bola {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #ff4081, #ff9100);
+    border-radius: 50%;
+    margin-top: 40px;
+    animation: pantul 0.8s infinite alternate cubic-bezier(0.5, 0.05, 1, 0.5);
+}
+
+@keyframes pantul {
+    from {
+        transform: translateY(-40px);
+    }
+    to {
+        transform: translateY(30px) scaleY(0.85); /* Sedikit gepeng saat menyentuh bawah */
+    }
+}
+
+/* =========================================
+   3. ANIMASI KOTAK BERPUTAR & WARNA
+   ========================================= */
+.kotak-putar {
+    width: 60px;
+    height: 60px;
+    background-color: #7c4dff;
+    border-radius: 10px;
+    margin-top: 25px;
+    animation: putarUbah 3s infinite linear;
+}
+
+@keyframes putarUbah {
+    0% {
+        transform: rotate(0deg);
+        background-color: #7c4dff;
+    }
+    50% {
+        transform: rotate(180deg);
+        background-color: #00e676;
+        border-radius: 50%;
+    }
+    100% {
+        transform: rotate(360deg);
+        background-color: #7c4dff;
+    }
+}
+
+/* =========================================
+   4. ANIMASI TRANSISI HOVER PADA TOMBOL
+   ========================================= */
+.tombol-gerak {
+    margin-top: 35px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #121212;
+    background-color: #00e5ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tombol-gerak:hover {
+    transform: translateY(-5px) scale(1.05);
+    background-color: #ffffff;
+    box-shadow: 0 10px 20px rgba(0, 229, 255, 0.5);
+}
